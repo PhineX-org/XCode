@@ -1,0 +1,77 @@
+<!--@1-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>اتصل بينا</title>
+</head>
+<body>
+<!--@/-->
+<!--@2-->
+  <main>
+    <h1>اتصل بينا</h1>
+    <p>عندك سؤال أو اقتراح؟ ابعتلنا وهنرد عليك في أقرب وقت.</p>
+    <form action="/contact" method="post">
+<!--@/-->
+<!--@3-->
+      <p>
+        <label for="name">الاسم بالكامل</label><br>
+        <input type="text" id="name" name="name" required minlength="3">
+      </p>
+<!--@/-->
+<!--@4-->
+      <p>
+        <label for="email">الإيميل</label><br>
+        <input type="email" id="email" name="email" required
+               placeholder="name@example.com">
+      </p>
+<!--@/-->
+<!--@5-->
+      <p>
+        <label for="phone">رقم الموبايل (اختياري)</label><br>
+        <input type="tel" id="phone" name="phone" pattern="01[0-9]{9}"
+               title="11 رقم يبدأ بـ 01" autocomplete="tel">
+      </p>
+<!--@/-->
+<!--@6-->
+      <p>
+        <label for="topic">موضوع الرسالة</label><br>
+        <select id="topic" name="topic" required>
+          <option value="">-- اختار الموضوع --</option>
+          <option value="support">دعم فني</option>
+          <option value="sales">مبيعات واستفسار</option>
+          <option value="feedback">اقتراح أو ملاحظة</option>
+        </select>
+      </p>
+<!--@/-->
+<!--@7-->
+      <p>
+        <label for="message">رسالتك</label><br>
+        <textarea id="message" name="message" rows="5" required
+                  minlength="10"></textarea>
+      </p>
+<!--@/-->
+<!--@8-->
+      <fieldset>
+        <legend>تحب نرد عليك إزاي؟</legend>
+        <label><input type="radio" name="reply" value="email" checked> بالإيميل</label>
+        <label><input type="radio" name="reply" value="phone"> بالتليفون</label>
+      </fieldset>
+<!--@/-->
+<!--@9-->
+      <p>
+        <label>
+          <input type="checkbox" name="agree" required>
+          موافق على سياسة الخصوصية
+        </label>
+      </p>
+      <button type="submit">إرسال الرسالة</button>
+<!--@/-->
+<!--@2-->
+    </form>
+  </main>
+<!--@/-->
+<!--@1-->
+</body>
+</html>
+<!--@/-->

@@ -1,0 +1,147 @@
+/*@3*/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 48px 16px;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.7;
+  color: #1e293b;
+  background: #f1f5f9;
+}
+
+.pricing {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+/*@/*/
+/*@4*/
+
+.intro {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.intro h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.intro p {
+  margin: 0;
+  color: #64748b;
+}
+/*@/*/
+/*@5*/
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+/*@/*/
+/*@6*/
+
+.plan {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: 12px;
+  padding: 28px 24px;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.ribbon {
+  position: absolute;
+  top: -14px;
+  right: 24px;
+  padding: 2px 14px;
+  background: #f59e0b;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+/*@/*/
+/*@7*/
+
+.plan-name {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.price {
+  margin: 0;
+}
+
+.amount {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.period {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.desc {
+  margin: 0;
+  color: #64748b;
+}
+/*@/*/
+/*@8*/
+
+.features {
+  margin: 0;
+  padding: 16px 0 0;
+  list-style: none;
+  border-top: 1px solid #e2e8f0;
+}
+
+.features li {
+  padding: 6px 0;
+}
+
+.features li::before {
+  content: "✓";
+  margin-inline-end: 8px;
+  color: #16a34a;
+  font-weight: 800;
+}
+/*@/*/
+/*@9*/
+
+.plan-btn {
+  display: block;
+  padding: 12px;
+  text-align: center;
+  font-weight: 700;
+  text-decoration: none;
+  color: #4f46e5;
+  border: 2px solid #4f46e5;
+  border-radius: 12px;
+}
+
+.plan-btn:hover {
+  background: #eef2ff;
+}
+/*@/*/
+/*@10*/
+
+.featured {
+  border-color: #6366f1;
+  background: linear-gradient(160deg, #eef2ff, #ffffff);
+  box-shadow: 0 16px 40px rgba(99, 102, 241, 0.25);
+}
+
+.featured .plan-btn {
+  background: #4f46e5;
+  color: #ffffff;
+}
+/*@/*/

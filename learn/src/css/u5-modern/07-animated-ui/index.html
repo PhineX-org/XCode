@@ -1,0 +1,125 @@
+<!--@1-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>معمل الحركة | مكوّنات متحرّكة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="lab">
+    <header class="lab-head">
+      <h1>معمل الحركة</h1>
+      <p>٧ مكوّنات متحرّكة بـ CSS لوحده. عدّي عليها بالماوس أو بالكيبورد.</p>
+    </header>
+
+    <div class="demo-grid">
+      <section class="demo" id="d-intro">
+        <h2>إزاي تستخدم المعمل؟</h2>
+        <p class="demo-note">
+          عدّي بالماوس على أي مكوّن، أو اتنقّل بزرار Tab في الكيبورد.
+        </p>
+      </section>
+<!--@/-->
+<!--@2-->
+
+      <section class="demo" id="d-buttons">
+        <h2>أزرار</h2>
+        <div class="demo-body">
+          <button class="btn" type="button">اضغط عليا</button>
+          <button class="btn is-loading" type="button" disabled>
+            جاري التحميل
+          </button>
+        </div>
+      </section>
+<!--@/-->
+<!--@3-->
+
+      <section class="demo" id="d-accordion">
+        <h2>أكورديون</h2>
+        <div class="acc">
+          <input type="checkbox" id="acc1" class="acc-input">
+          <label for="acc1" class="acc-head">إيه هو الـ CSS؟</label>
+          <div class="acc-body">
+            <div>
+              <p>لغة بتحدد شكل الصفحة: الألوان والخطوط والتخطيط والحركة.</p>
+            </div>
+          </div>
+        </div>
+        <div class="acc">
+          <input type="checkbox" id="acc2" class="acc-input">
+          <label for="acc2" class="acc-head">محتاج JavaScript؟</label>
+          <div class="acc-body">
+            <div>
+              <p>لأ، المعمل ده كله CSS لوحده من غير ولا سطر JavaScript.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+<!--@/-->
+<!--@4-->
+
+      <section class="demo" id="d-tooltip">
+        <h2>تلميح (Tooltip)</h2>
+        <div class="demo-body">
+          <button class="tip" type="button" data-tip="بيتحفظ تلقائي">
+            حفظ
+          </button>
+          <button class="tip" type="button" data-tip="مفيش رجوع!">
+            حذف
+          </button>
+        </div>
+      </section>
+<!--@/-->
+<!--@5-->
+
+      <section class="demo" id="d-skeleton">
+        <h2>هيكل التحميل (Skeleton)</h2>
+        <div class="sk-card" aria-hidden="true">
+          <div class="sk sk-avatar"></div>
+          <div class="sk-lines">
+            <div class="sk sk-line"></div>
+            <div class="sk sk-line short"></div>
+          </div>
+        </div>
+      </section>
+<!--@/-->
+<!--@6-->
+
+      <section class="demo" id="d-toast">
+        <h2>إشعار (Toast)</h2>
+        <div class="toast-stage">
+          <div class="toast" role="status">✅ تم حفظ التغييرات</div>
+        </div>
+      </section>
+<!--@/-->
+<!--@7-->
+
+      <section class="demo" id="d-progress">
+        <h2>شريط تقدّم</h2>
+        <div class="bar" style="--p: 72%">
+          <span></span>
+        </div>
+        <p class="bar-label">٧٢٪ من الكورس</p>
+      </section>
+<!--@/-->
+<!--@8-->
+
+      <section class="demo" id="d-card">
+        <h2>كارت بيكشف التفاصيل</h2>
+        <article class="photo" tabindex="0">
+          <div class="photo-art" aria-hidden="true">🌄</div>
+          <div class="photo-info">
+            <h3>رحلة سيوة</h3>
+            <p>٣ أيام وسط الواحة</p>
+          </div>
+        </article>
+      </section>
+<!--@/-->
+<!--@1-->
+    </div>
+  </main>
+</body>
+</html>
+<!--@/-->
