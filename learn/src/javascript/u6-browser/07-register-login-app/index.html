@@ -1,0 +1,145 @@
+<!--@1-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بوابة X | X Code</title>
+<!--@/-->
+<!--@2-->
+  <link rel="stylesheet" href="style.css">
+<!--@/-->
+<!--@1-->
+</head>
+<body>
+  <main class="auth">
+    <header class="auth__head">
+      <h1 class="auth__title">🔐 بوابة X</h1>
+    </header>
+
+    <section id="guest">
+      <p class="auth__sub">سجّل حساب جديد أو ادخل بحسابك</p>
+
+      <div class="tabs" role="tablist" aria-label="اختار العملية">
+        <button class="tab is-active" id="tab-login" type="button"
+                role="tab" aria-selected="true"
+                aria-controls="login-form">دخول</button>
+        <button class="tab" id="tab-register" type="button"
+                role="tab" aria-selected="false"
+                aria-controls="register-form">حساب جديد</button>
+      </div>
+
+      <form class="form" id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">البريد الإلكتروني</label>
+          <input id="login-email" type="email" dir="ltr"
+                 autocomplete="email" placeholder="name@example.com"
+                 aria-describedby="login-email-error">
+          <small class="field__error" id="login-email-error"></small>
+        </div>
+
+        <div class="field">
+          <label for="login-password">كلمة السر</label>
+          <div class="field__pass">
+            <input id="login-password" type="password" dir="ltr"
+                   autocomplete="current-password"
+                   aria-describedby="login-password-error">
+            <button class="toggle" type="button" aria-pressed="false"
+                    data-target="login-password"
+                    aria-label="إظهار كلمة السر">👁</button>
+          </div>
+          <small class="field__error" id="login-password-error"></small>
+        </div>
+
+        <p class="form__msg" id="login-msg" role="status"
+           aria-live="polite"></p>
+        <button class="btn" id="login-submit" type="submit">دخول</button>
+      </form>
+
+<!--@/-->
+<!--@1-3-->
+      <form class="form" id="register-form" novalidate>
+<!--@/-->
+<!--@4-->
+      <form class="form" id="register-form" novalidate hidden>
+<!--@/-->
+<!--@1-->
+        <div class="field">
+          <label for="reg-name">الاسم</label>
+          <input id="reg-name" type="text" autocomplete="name"
+                 maxlength="40" aria-describedby="reg-name-error">
+          <small class="field__error" id="reg-name-error"></small>
+        </div>
+
+        <div class="field">
+          <label for="reg-email">البريد الإلكتروني</label>
+          <input id="reg-email" type="email" dir="ltr"
+                 autocomplete="email" placeholder="name@example.com"
+                 aria-describedby="reg-email-error">
+          <small class="field__error" id="reg-email-error"></small>
+        </div>
+
+        <div class="field">
+          <label for="reg-password">كلمة السر</label>
+          <div class="field__pass">
+            <input id="reg-password" type="password" dir="ltr"
+                   autocomplete="new-password"
+                   aria-describedby="reg-password-error">
+            <button class="toggle" type="button" aria-pressed="false"
+                    data-target="reg-password"
+                    aria-label="إظهار كلمة السر">👁</button>
+          </div>
+<!--@/-->
+<!--@8-->
+          <div class="strength" id="strength" data-level="none"
+               aria-hidden="true">
+            <span class="strength__bar"></span>
+          </div>
+          <small class="strength__text" id="strength-text"
+                 aria-live="polite"></small>
+<!--@/-->
+<!--@1-->
+          <small class="field__error" id="reg-password-error"></small>
+        </div>
+
+        <div class="field">
+          <label for="reg-confirm">تأكيد كلمة السر</label>
+          <div class="field__pass">
+            <input id="reg-confirm" type="password" dir="ltr"
+                   autocomplete="new-password"
+                   aria-describedby="reg-confirm-error">
+            <button class="toggle" type="button" aria-pressed="false"
+                    data-target="reg-confirm"
+                    aria-label="إظهار كلمة السر">👁</button>
+          </div>
+          <small class="field__error" id="reg-confirm-error"></small>
+        </div>
+
+        <p class="form__msg" id="register-msg" role="status"
+           aria-live="polite"></p>
+        <button class="btn" id="register-submit" type="submit">
+          إنشاء الحساب
+        </button>
+      </form>
+    </section>
+
+    <section class="welcome" id="welcome" hidden>
+      <p class="welcome__emoji" aria-hidden="true">👋</p>
+      <h2 class="welcome__title" id="welcome-title" tabindex="-1">
+        أهلاً <span id="welcome-name">ضيف</span>!
+      </h2>
+      <p class="welcome__text" id="welcome-since"></p>
+      <button class="btn btn--ghost" id="logout" type="button">
+        تسجيل الخروج
+      </button>
+    </section>
+  </main>
+<!--@/-->
+<!--@4-->
+
+  <script src="script.js"></script>
+<!--@/-->
+<!--@1-->
+</body>
+</html>
+<!--@/-->

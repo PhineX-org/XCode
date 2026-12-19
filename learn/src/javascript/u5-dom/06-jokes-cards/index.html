@@ -1,0 +1,82 @@
+<!--@1-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كروت النكت | X Code</title>
+<!--@/-->
+<!--@2-->
+  <link rel="stylesheet" href="style.css">
+<!--@/-->
+<!--@1-->
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">😂 كروت النكت</h1>
+      <p class="app__subtitle">اضغط على الزرار وهتطلعلك نكتة جديدة</p>
+    </header>
+<!--@/-->
+<!--@9-->
+
+    <div class="chips" role="group" aria-label="فئة النكت">
+      <button class="chip is-active" data-category="all" aria-pressed="true">الكل</button>
+      <button class="chip" data-category="code" aria-pressed="false">برمجة</button>
+      <button class="chip" data-category="school" aria-pressed="false">مدرسة</button>
+      <button class="chip" data-category="life" aria-pressed="false">حياة</button>
+    </div>
+<!--@/-->
+<!--@1-->
+
+    <article class="joke-card" id="card">
+      <span class="joke-card__tag" id="tag">برمجة</span>
+<!--@/-->
+<!--@1-11-->
+      <p class="joke-card__text" id="text">
+        المبرمج راح السوبرماركت. مراته قالتله: هات علبة لبن، ولو لقيت بيض
+        هات ١٠. رجع ومعاه ١٠ علب لبن. قالتله: ليه؟ قالها: لقيت بيض!
+      </p>
+<!--@/-->
+<!--@12-->
+      <p class="joke-card__text" id="text" aria-live="polite">
+        المبرمج راح السوبرماركت. مراته قالتله: هات علبة لبن، ولو لقيت بيض
+        هات ١٠. رجع ومعاه ١٠ علب لبن. قالتله: ليه؟ قالها: لقيت بيض!
+      </p>
+<!--@/-->
+<!--@1-->
+
+      <div class="joke-card__actions">
+        <button class="btn btn--primary" id="new-joke">نكتة جديدة 🎲</button>
+<!--@/-->
+<!--@6-->
+        <button class="btn" id="copy">نسخ 📋</button>
+<!--@/-->
+<!--@7-->
+        <button class="btn btn--fav" id="fav" aria-pressed="false">🤍 مفضّلة</button>
+<!--@/-->
+<!--@1-->
+      </div>
+    </article>
+<!--@/-->
+<!--@8-->
+
+    <section class="favorites">
+      <h2 class="favorites__title">المفضّلة (<span id="fav-count">0</span>)</h2>
+      <ul class="favorites__list" id="fav-list"></ul>
+      <p class="favorites__empty" id="fav-empty">
+        لسه مفيش نكت مفضّلة. اضغط 🤍 على أي نكتة.
+      </p>
+    </section>
+<!--@/-->
+<!--@1-->
+  </main>
+<!--@/-->
+<!--@4-->
+
+  <script src="script.js"></script>
+<!--@/-->
+<!--@1-->
+</body>
+</html>
+<!--@/-->

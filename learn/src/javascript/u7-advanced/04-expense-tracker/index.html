@@ -1,0 +1,135 @@
+<!--@1-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مصاريفي | X Code</title>
+<!--@/-->
+<!--@2-->
+  <link rel="stylesheet" href="style.css">
+<!--@/-->
+<!--@1-->
+</head>
+<body>
+  <main class="app">
+    <header class="app__head">
+      <h1 class="app__title">💸 مصاريفي</h1>
+      <p class="app__sub">سجّل مصاريفك وشوف فلوسك بتروح فين</p>
+    </header>
+
+    <section class="total" aria-live="polite">
+      <p class="total__label" id="total-label">إجمالي المصاريف</p>
+      <p class="total__value" id="total">EGP 0.00</p>
+      <p class="total__count" id="count">مفيش مصاريف</p>
+    </section>
+<!--@/-->
+<!--@12-->
+
+    <section class="budget" id="budget-box">
+      <label class="budget__label" for="budget">
+        ميزانية الشهر (EGP)
+      </label>
+      <input class="budget__input" id="budget" type="number" min="0"
+             step="1" inputmode="decimal" placeholder="مثال: 5000">
+      <div class="budget__track" aria-hidden="true">
+        <div class="budget__fill" id="budget-fill"></div>
+      </div>
+      <p class="budget__msg" id="budget-msg" role="status"></p>
+    </section>
+<!--@/-->
+<!--@1-->
+
+    <form class="form" id="form" novalidate>
+      <h2 class="form__title">إضافة مصروف</h2>
+
+      <div class="field">
+        <label for="title">الوصف</label>
+        <input id="title" type="text" maxlength="60"
+               placeholder="مثال: غدا" autocomplete="off">
+      </div>
+
+      <div class="form__row">
+        <div class="field">
+          <label for="amount">المبلغ</label>
+          <input id="amount" type="number" min="0" step="0.01"
+                 inputmode="decimal" placeholder="0.00">
+        </div>
+        <div class="field">
+          <label for="category">الفئة</label>
+          <select id="category">
+            <option>أكل</option>
+            <option>مواصلات</option>
+            <option>فواتير</option>
+            <option>ترفيه</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="date">التاريخ</label>
+        <input id="date" type="date">
+      </div>
+
+      <p class="form__error" id="form-error" role="alert" hidden></p>
+      <button class="btn" type="submit">إضافة المصروف</button>
+    </form>
+<!--@/-->
+<!--@9-->
+
+    <section class="breakdown" id="breakdown-box" hidden>
+      <h2 class="breakdown__title">حسب الفئة</h2>
+      <ul class="cats" id="breakdown"></ul>
+    </section>
+<!--@/-->
+<!--@1-->
+
+    <section class="list">
+      <div class="list__head">
+        <h2 class="list__title">المصاريف</h2>
+<!--@/-->
+<!--@10-->
+        <label class="visually-hidden" for="filter">تصفية بالفئة</label>
+        <select class="filter" id="filter">
+          <option value="">كل الفئات</option>
+          <option>أكل</option>
+          <option>مواصلات</option>
+          <option>فواتير</option>
+          <option>ترفيه</option>
+          <option>أخرى</option>
+        </select>
+<!--@/-->
+<!--@1-->
+      </div>
+
+      <ul class="items" id="list">
+<!--@/-->
+<!--@1-4-->
+        <li class="item">
+          <span class="item__icon" aria-hidden="true">🍔</span>
+          <div class="item__body">
+            <p class="item__title">غدا</p>
+            <p class="item__meta">أكل · <bdi>5 Mar 2026</bdi></p>
+          </div>
+          <span class="item__amount">EGP 50.00</span>
+          <button class="item__delete" type="button"
+                  data-action="delete" aria-label="حذف غدا">✕</button>
+        </li>
+<!--@/-->
+<!--@1-->
+      </ul>
+      <p class="empty" id="empty" hidden>
+        مفيش مصاريف لسه. ضيف أول مصروف من الفورم فوق.
+      </p>
+    </section>
+  </main>
+<!--@/-->
+<!--@4-->
+
+  <script src="script.js"></script>
+<!--@/-->
+<!--@1-->
+</body>
+</html>
+<!--@/-->

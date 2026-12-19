@@ -1,0 +1,401 @@
+/*@2*/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 0 48px;
+  font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
+  background: #0b1220;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+.app {
+  width: min(92vw, 640px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.app__head {
+  text-align: center;
+}
+
+.app__title {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.app__sub {
+  margin: 4px 0 0;
+  color: #94a3b8;
+}
+
+.total {
+  padding: 22px;
+  text-align: center;
+  background: linear-gradient(135deg, #064e3b, #065f46);
+  border-radius: 20px;
+}
+
+.total__label {
+  margin: 0;
+  color: #a7f3d0;
+  font-size: 0.95rem;
+}
+
+.total__value {
+  margin: 4px 0;
+  font-size: clamp(1.6rem, 9vw, 2.4rem);
+  font-weight: 800;
+  direction: ltr;
+  overflow-wrap: anywhere;
+}
+
+.total__count {
+  margin: 0;
+  color: #d1fae5;
+}
+/*@/*/
+/*@3*/
+
+.form,
+.list {
+  padding: 20px;
+  background: #111a2e;
+  border-radius: 18px;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.form__title,
+.list__title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: #e2e8f0;
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 10px;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid #22c55e;
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.form__error {
+  margin: 0;
+  padding: 8px 12px;
+  color: #fecaca;
+  background: #7f1d1d;
+  border-radius: 10px;
+}
+
+.btn {
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 700;
+  color: #052e16;
+  background: #22c55e;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #4ade80;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #bbf7d0;
+  outline-offset: 2px;
+}
+
+.list__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "icon body amount delete";
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #0b1220;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+}
+
+.item__icon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  font-size: 1.3rem;
+  background: #1e293b;
+  border-radius: 12px;
+}
+
+.item__body {
+  grid-area: body;
+  min-width: 0;
+}
+
+.item__title {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.item__meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.item__amount {
+  grid-area: amount;
+  font-weight: 800;
+  color: #fca5a5;
+  direction: ltr;
+  white-space: nowrap;
+}
+
+.item__delete {
+  grid-area: delete;
+  width: 36px;
+  height: 36px;
+  font: inherit;
+  color: #94a3b8;
+  background: transparent;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.item__delete:hover,
+.item__delete:focus-visible {
+  color: #fecaca;
+  background: #7f1d1d;
+  border-color: #ef4444;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px 0;
+  text-align: center;
+  color: #94a3b8;
+}
+
+@media (max-width: 480px) {
+  .form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon body delete"
+      "icon amount delete";
+  }
+
+  .item__amount {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+/*@/*/
+/*@9*/
+
+.breakdown {
+  padding: 20px;
+  background: #111a2e;
+  border-radius: 18px;
+}
+
+.breakdown__title {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.cats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.cat__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-bottom: 6px;
+}
+
+.cat__value {
+  color: #94a3b8;
+  direction: ltr;
+}
+
+.cat__track {
+  height: 8px;
+  background: #1e293b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cat__fill {
+  height: 100%;
+  background: #22c55e;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+/*@/*/
+/*@10*/
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.filter {
+  padding: 6px 10px;
+  font: inherit;
+  color: #e2e8f0;
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 10px;
+}
+
+.filter:focus-visible {
+  outline: 2px solid #22c55e;
+  outline-offset: 1px;
+}
+/*@/*/
+/*@12*/
+
+.budget {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  background: #111a2e;
+  border-radius: 18px;
+}
+
+.budget__label {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.budget__input {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: #e2e8f0;
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 10px;
+}
+
+.budget__input:focus {
+  outline: 2px solid #22c55e;
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.budget__track {
+  height: 10px;
+  background: #1e293b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.budget__fill {
+  width: 0;
+  height: 100%;
+  background: #22c55e;
+  border-radius: inherit;
+  transition: width 0.4s ease, background-color 0.3s;
+}
+
+.budget__msg {
+  margin: 0;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.budget.is-over .budget__fill {
+  background: #ef4444;
+}
+
+.budget.is-over .budget__msg {
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat__fill,
+  .budget__fill {
+    transition: none;
+  }
+}
+/*@/*/

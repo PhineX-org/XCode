@@ -1,0 +1,85 @@
+<!--@1-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قائمة المهام | X Code</title>
+<!--@/-->
+<!--@2-->
+  <link rel="stylesheet" href="style.css">
+<!--@/-->
+<!--@1-->
+</head>
+<body>
+  <main class="todo">
+    <h1 class="todo__title">✅ قائمة المهام</h1>
+
+    <form class="todo__form" id="task-form">
+      <label class="sr-only" for="task-input">مهمة جديدة</label>
+      <input class="todo__input" id="task-input" type="text"
+             placeholder="هتعمل إيه النهاردة؟" maxlength="80"
+             autocomplete="off">
+      <button class="btn btn--primary" type="submit">إضافة</button>
+    </form>
+<!--@/-->
+<!--@9-->
+
+    <div class="filters" role="group" aria-label="تصفية المهام">
+      <button class="filter is-active" data-filter="all"
+              aria-pressed="true">الكل</button>
+      <button class="filter" data-filter="active"
+              aria-pressed="false">المتبقية</button>
+      <button class="filter" data-filter="done"
+              aria-pressed="false">المنجزة</button>
+    </div>
+<!--@/-->
+<!--@1-->
+
+    <ul class="todo__list" id="task-list">
+<!--@/-->
+<!--@1-3-->
+      <li class="task is-done" data-id="1">
+        <label class="task__label">
+          <input class="task__check" type="checkbox" checked>
+          <span class="task__text">أذاكر JavaScript</span>
+        </label>
+        <button class="task__delete" aria-label="حذف المهمة">✕</button>
+      </li>
+      <li class="task" data-id="2">
+        <label class="task__label">
+          <input class="task__check" type="checkbox">
+          <span class="task__text">أراجع الـ DOM</span>
+        </label>
+        <button class="task__delete" aria-label="حذف المهمة">✕</button>
+      </li>
+<!--@/-->
+<!--@1-->
+    </ul>
+<!--@/-->
+<!--@8-->
+
+    <p class="todo__empty" id="empty" hidden>
+      مفيش مهام لسه. ضيف أول مهمة! ✨
+    </p>
+
+    <footer class="todo__footer">
+      <p class="todo__count" id="counter" aria-live="polite"></p>
+<!--@/-->
+<!--@11-->
+      <button class="btn btn--ghost" id="clear-done">مسح المنجزة</button>
+<!--@/-->
+<!--@8-->
+    </footer>
+<!--@/-->
+<!--@1-->
+  </main>
+<!--@/-->
+<!--@4-->
+
+  <script src="script.js"></script>
+<!--@/-->
+<!--@1-->
+</body>
+</html>
+<!--@/-->
