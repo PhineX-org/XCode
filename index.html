@@ -1,941 +1,228 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dusk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PhineX | تعلم البرمجة مجاناً</title>
-<meta name="description" content="PhineX هو مركز تعليمي رائد يقدم دورات مجانية في البرمجة وتطوير الويب. انضم إلى مجتمعنا وابدأ رحلتك في تعلم البرمجة اليوم!">
-<link href="PhineX_Courses.png" rel="icon" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-
-:root{
-  --neon:#39ff14;
-  --neon-dim:rgba(57,255,20,0.12);
-  --neon-glow:rgba(57,255,20,0.25);
-  --teal:#15ccbe;
-  --teal-dark:#0f988e;
-  --purple:#8e26e2;
-  --purple-light:#c389f2;
-  --void:#050508;
-  --surface:#0d0d14;
-  --card:#11111c;
-  --card2:#161625;
-  --border:rgba(255,255,255,0.07);
-  --border2:rgba(57,255,20,0.18);
-  --text:#f0f0ff;
-  --muted:#6b6b9a;
-  --radius:14px;
-}
-
-html{scroll-behavior:smooth;}
-body{
-  font-family:'Cairo',sans-serif;
-  background-color:#0a0a10;
-  background-image:
-    linear-gradient(rgba(57,255,20,0.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(57,255,20,0.025) 1px,transparent 1px);
-  background-size:48px 48px;
-  color:var(--text);
-  min-height:100vh;
-  overflow-x:hidden;
-}
-
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar{width:5px;}
-::-webkit-scrollbar-track{background:var(--void);}
-::-webkit-scrollbar-thumb{background:var(--neon);border-radius:4px;}
-
-/* ── NAVBAR ── */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:1000;
-  height:68px;
-  background:rgba(5,5,8,0.75);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
-  transition:border-color .3s;
-}
-nav.scrolled{border-bottom-color:var(--border2);box-shadow:0 0 40px rgba(57,255,20,0.06);}
-.nav-inner{
-  max-width:1280px;margin:0 auto;padding:0 28px;
-  height:100%;display:flex;align-items:center;gap:20px;
-}
-.logo{
-  display:flex;align-items:center;gap:10px;
-  text-decoration:none;flex-shrink:0;
-}
-.logo-mark{
-  width:40px;height:40px;border-radius:11px;
-  background:linear-gradient(135deg,var(--neon),#00cc88);
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 20px rgba(57,255,20,0.35);
-  font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#050508;
-}
-.logo-name{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.5px;}
-.logo-name span{color:var(--neon);}
-.nav-links{display:flex;align-items:center;gap:8px;list-style:none;margin-right:auto;}
-.nav-links a{
-  padding:7px 16px;border-radius:9px;
-  font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);
-  transition:all .2s;
-}
-.nav-links a:hover{color:var(--neon);background:var(--neon-dim);}
-.nav-cta{
-  display:inline-flex;align-items:center;gap:8px;
-  background:var(--neon);color:#050508;
-  font-family:'Syne',sans-serif;font-weight:700;font-size:13px;
-  padding:9px 22px;border-radius:10px;text-decoration:none;
-  box-shadow:0 0 24px rgba(57,255,20,0.3);
-  transition:all .25s;
-}
-.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(57,255,20,0.45);}
-
-/* ── HERO ── */
-#hero{
-  min-height:100vh;
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:120px 24px 80px;
-  position:relative;overflow:hidden;
-}
-.hero-orb{
-  position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-55%);
-  width:700px;height:700px;
-  background:radial-gradient(circle,rgba(57,255,20,0.045) 0%,transparent 65%);
-  pointer-events:none;
-}
-.hero-orb2{
-  position:absolute;top:60%;left:20%;
-  width:400px;height:400px;
-  background:radial-gradient(circle,rgba(138,38,226,0.06) 0%,transparent 65%);
-  pointer-events:none;
-}
-.hero-inner{position:relative;z-index:2;max-width:800px;margin:0 auto;}
-
-.badge{
-  display:inline-flex;align-items:center;gap:8px;
-  background:rgba(57,255,20,0.08);border:1px solid rgba(57,255,20,0.22);
-  border-radius:100px;padding:6px 16px;
-  font-size:12px;font-weight:700;color:var(--neon);letter-spacing:.6px;
-  margin-bottom:32px;
-  animation:fadeUp .6s ease both;
-}
-.badge .dot{
-  width:7px;height:7px;border-radius:50%;
-  background:var(--neon);box-shadow:0 0 8px var(--neon);
-  animation:blink 2s infinite;
-}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
-
-.hero-h1{
-  font-family:'Syne',sans-serif;font-weight:800;
-  font-size:clamp(3.2rem,9vw,7.5rem);
-  line-height:1.0;letter-spacing:-3px;
-  animation:fadeUp .6s ease .1s both;
-}
-.hero-h1 .accent{color:var(--neon);}
-.hero-sub{
-  font-size:clamp(1rem,2.2vw,1.2rem);color:var(--muted);
-  max-width:560px;margin:22px auto 44px;line-height:1.75;
-  animation:fadeUp .6s ease .2s both;
-}
-.hero-btns{
-  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
-  animation:fadeUp .6s ease .3s both;margin-bottom:64px;
-}
-
-/* ── JOIN BUTTON (from reference) ── */
-.button{
-  --white:#ffe7ff;
-  --purple-100:#f4b1fd;
-  --purple-200:#d190ff;
-  --purple-300:#c389f2;
-  --purple-400:#8e26e2;
-  --purple-500:#5e2b83;
-  --radius-btn:18px;
-  border-radius:var(--radius-btn);outline:none;cursor:pointer;
-  font-size:20px;font-family:'Syne',sans-serif;
-  background:transparent;letter-spacing:-1px;border:0;
-  position:relative;width:210px;height:72px;
-  transform:rotate(353deg) skewX(4deg);
-}
-.bg{position:absolute;inset:0;border-radius:inherit;filter:blur(1px);}
-.bg::before,.bg::after{content:"";position:absolute;inset:0;border-radius:calc(var(--radius-btn)*1.1);background:var(--purple-500);}
-.bg::before{
-  filter:blur(5px);transition:all .3s ease;
-  box-shadow:-7px 6px 0 0 rgba(115,75,155,.4),-14px 12px 0 0 rgba(115,75,155,.3),
-    -21px 18px 4px 0 rgba(115,75,155,.25),-28px 24px 8px 0 rgba(115,75,155,.15),
-    -35px 30px 12px 0 rgba(115,75,155,.12),-42px 36px 16px 0 rgba(115,75,155,.08),
-    -56px 42px 20px 0 rgba(115,75,155,.05);
-}
-.wrap{
-  border-radius:inherit;overflow:hidden;height:100%;
-  transform:translate(6px,-6px);padding:3px;
-  background:linear-gradient(to bottom,var(--purple-100) 0%,var(--purple-400) 100%);
-  position:relative;transition:all .3s ease;
-}
-.outline{
-  position:absolute;overflow:hidden;inset:0;opacity:0;
-  outline:none;border-radius:inherit;transition:all .4s ease;
-}
-.outline::before{
-  content:"";position:absolute;inset:2px;width:120px;height:300px;
-  margin:auto;
-  background:linear-gradient(to right,transparent 0%,white 50%,transparent 100%);
-  animation:spin 3s linear infinite;animation-play-state:paused;
-}
-.content{
-  pointer-events:none;display:flex;align-items:center;justify-content:center;
-  z-index:1;position:relative;height:100%;gap:14px;
-  border-radius:calc(var(--radius-btn)*.85);font-weight:600;
-  transition:all .3s ease;direction: rtl;
-  background:linear-gradient(to bottom,var(--purple-300) 0%,var(--purple-400) 100%);
-  box-shadow:inset -2px 12px 11px -5px var(--purple-200),inset 1px -3px 11px 0px rgba(0,0,0,.35);
-}
-.content::before{
-  content:"";inset:0;position:absolute;z-index:10;width:80%;
-  top:45%;bottom:35%;opacity:.7;margin:auto;
-  background:linear-gradient(to bottom,transparent,var(--purple-400));
-  filter:brightness(1.3) blur(5px);
-}
-.char{transition:all .3s ease;display:flex;align-items:center;justify-content:center;}
-.char span{display:inline;color:transparent;position:relative;margin: 0 -0.5px;margin-left: -1px;}
-.char span:nth-child(5)
-.char.state-1 span:nth-child(5){margin:0; width:6px;}
-.char.state-1 span{animation:charAppear 1.2s ease backwards calc(var(--i)*.03s);}
-.char.state-1 span::before,.char span::after{
-  content:attr(data-label);position:absolute;color:var(--white);
-  text-shadow:-1px 1px 2px var(--purple-500);left:0;
-}
-.char span::before{opacity:0;transform:translateY(-100%);}
-.char.state-2{position:absolute;right:72px;}
-.char.state-2 span::after{opacity:1;}
-.icon-btn{animation:resetArrow .8s cubic-bezier(.7,-.5,.3,1.2) forwards;z-index:10;}
-.icon-btn div,.icon-btn div::before,.icon-btn div::after{height:3px;border-radius:1px;background-color:var(--white);}
-.icon-btn div::before,.icon-btn div::after{
-  content:"";position:absolute;right:0;transform-origin:center right;
-  width:14px;border-radius:15px;transition:all .3s ease;
-}
-.icon-btn div{
-  position:relative;width:24px;box-shadow:-2px 2px 5px var(--purple-400);
-  transform:scale(.9);
-  background:linear-gradient(to bottom,var(--white),var(--purple-100));
-  animation:swingArrow 1s ease-in-out infinite;animation-play-state:paused;
-}
-.icon-btn div::before{transform:rotate(44deg);top:1px;box-shadow:1px -2px 3px -1px var(--purple-400);animation:rotateArrowLine 1s linear infinite;animation-play-state:paused;}
-.icon-btn div::after{bottom:1px;transform:rotate(316deg);box-shadow:-2px 2px 3px 0 var(--purple-400);background:linear-gradient(200deg,var(--white),var(--purple-100));animation:rotateArrowLine2 1s linear infinite;animation-play-state:paused;}
-.path{position:absolute;z-index:12;bottom:0;left:0;right:0;stroke-dasharray:150 480;stroke-dashoffset:150;pointer-events:none;}
-.splash{position:absolute;top:0;left:0;pointer-events:none;stroke-dasharray:60 60;stroke-dashoffset:60;transform:translate(-17%,-31%);stroke:var(--purple-300);}
-.button:hover .char.state-1 span::before{animation:charAppear .7s ease calc(var(--i)*.03s);}
-.button:hover .char.state-1 span::after{opacity:1;animation:charDisappear .7s ease calc(var(--i)*.03s);}
-.button:hover .wrap{transform:translate(8px,-8px);}
-.button:hover .outline{opacity:1;}
-.button:hover .outline::before,.button:hover .icon-btn div::before,.button:hover .icon-btn div::after,.button:hover .icon-btn div{animation-play-state:running;}
-.button:active .bg::before{filter:blur(5px);opacity:.7;box-shadow:-7px 6px 0 0 rgba(115,75,155,.4),-14px 12px 0 0 rgba(115,75,155,.25),-21px 18px 4px 0 rgba(115,75,155,.15);}
-.button:active .content{box-shadow:inset -1px 12px 8px -5px rgba(71,0,137,.4),inset 0px -3px 8px 0px var(--purple-200);}
-.button:active .outline{opacity:0;}
-.button:active .wrap{transform:translate(3px,-3px);}
-.button:active .splash{animation:splash .8s cubic-bezier(.3,0,0,1) forwards .05s;}
-.button:focus .path{animation:path 1.6s ease forwards .2s;}
-.button:focus .icon-btn{animation:arrow 1s cubic-bezier(.7,-.5,.3,1.5) forwards;}
-.char.state-2 span::after,.button:focus .char.state-1 span{animation:charDisappear .5s ease forwards calc(var(--i)*.03s);}
-.button:focus .char.state-2 span::after{animation:charAppear 1s ease backwards calc(var(--i)*.03s);}
-@keyframes spin{to{transform:rotate(360deg);}}
-@keyframes charAppear{0%{transform:translateY(50%);opacity:0;filter:blur(20px);}20%{transform:translateY(70%);opacity:1;}50%{transform:translateY(-15%);opacity:1;filter:blur(0);}100%{transform:translateY(0);opacity:1;}}
-@keyframes charDisappear{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(-70%);opacity:0;filter:blur(3px);}}
-@keyframes arrow{0%{opacity:1;}50%{transform:translateX(60px);opacity:0;}51%{transform:translateX(-200px);opacity:0;}100%{transform:translateX(-128px);opacity:1;}}
-@keyframes swingArrow{50%{transform:translateX(5px) scale(.9);}}
-@keyframes rotateArrowLine{50%{transform:rotate(30deg);}80%{transform:rotate(55deg);}}
-@keyframes rotateArrowLine2{50%{transform:rotate(330deg);}80%{transform:rotate(300deg);}}
-@keyframes resetArrow{0%{transform:translateX(-128px);}100%{transform:translateX(0);}}
-@keyframes path{from{stroke:white;}to{stroke-dashoffset:-480;stroke:#f9c6fe;}}
-@keyframes splash{to{stroke-dasharray:2 60;stroke-dashoffset:-60;}}
-
-/* ── PLAY BUTTON ── */
-.button-with-icon{
-  overflow:hidden;display:inline-flex;align-items:center;justify-content:center;
-  border:1px solid var(--teal-dark);
-  font-family:'Syne',sans-serif;letter-spacing:1px;
-  padding:0 18px;text-align:center;width:140px;height:52px;
-  font-size:14px;text-transform:uppercase;font-weight:700;
-  border-radius:4px;outline:none;user-select:none;cursor:pointer;
-  transform:translateY(0px);position:relative;
-  box-shadow:inset 0 30px 30px -15px rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1px 20px rgba(0,0,0,0),0 3px 0 var(--teal-dark),0 3px 2px rgba(0,0,0,.2),0 5px 10px rgba(0,0,0,.1),0 10px 20px rgba(0,0,0,.1);
-  background:var(--teal);color:white;
-  text-shadow:0 1px 0 rgba(0,0,0,.3);
-  transition:150ms all ease-in-out;
-}
-.button-with-icon .bwi-icon{margin-left:8px;width:22px;height:22px;transition:all .5s ease-in-out;flex-shrink:0;}
-.button-with-icon:active{transform:translateY(3px);box-shadow:inset 0 16px 2px -15px rgba(0,0,0,0),inset 0 0 0 1px rgba(255,255,255,.15),inset 0 1px 20px rgba(0,0,0,.1),0 0 0 var(--teal-dark),0 0 0 2px rgba(255,255,255,.5),0 0 0 rgba(0,0,0,0),0 0 0 rgba(0,0,0,0);}
-.button-with-icon:hover .bwi-text{transform:translateX(-80px);}
-.button-with-icon:hover .bwi-icon{transform:translate(-23px);}
-.bwi-text{transition:all .5s ease-in-out;}
-
-/* ── STATS BAR ── */
-.stats-bar{
-  display:flex;align-items:center;justify-content:center;
-  flex-wrap:wrap;gap:0;
-  border:1px solid var(--border2);border-radius:18px;
-  background:rgba(57,255,20,0.04);
-  max-width:700px;margin:0 auto;
-  overflow:hidden;
-}
-.stat-item{
-  flex:1;min-width:130px;padding:18px 24px;text-align:center;
-  border-left:1px solid var(--border2);
-}
-.stat-item:last-child{border-left:none;}
-.stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--neon);line-height:1;}
-.stat-label{font-size:12px;color:var(--muted);margin-top:4px;font-weight:600;}
-
-/* ── SECTION HEADER ── */
-.sec{padding:100px 28px;}
-.sec-inner{max-width:1280px;margin:0 auto;}
-.sec-tag{
-  display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.5px;
-  text-transform:uppercase;color:var(--neon);
-  background:var(--neon-dim);border:1px solid var(--border2);
-  padding:5px 14px;border-radius:100px;margin-bottom:16px;
-}
-.sec-title{
-  font-family:'Syne',sans-serif;font-weight:800;
-  font-size:clamp(2rem,4vw,3rem);letter-spacing:-1px;margin-bottom:12px;
-}
-.sec-sub{font-size:1rem;color:var(--muted);max-width:500px;line-height:1.7;}
-
-/* ── COURSES GRID ── */
-.courses-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-  gap:20px;margin-top:56px;
-}
-.course-card{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:18px;overflow:hidden;
-  transition:all .3s ease;cursor:pointer;
-  position:relative;
-}
-.course-card::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;
-  background:linear-gradient(135deg,transparent,rgba(57,255,20,0.03));
-  opacity:0;transition:opacity .3s;
-}
-.course-card:hover{border-color:rgba(57,255,20,0.25);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 30px rgba(57,255,20,0.05);}
-.course-card:hover::before{opacity:1;}
-.course-thumb{
-  height:190px;position:relative;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-}
-.course-thumb .lang-icon{font-size:64px;z-index:2;position:relative;filter:drop-shadow(0 0 20px currentColor);}
-.course-thumb .thumb-bg{position:absolute;inset:0;}
-
-.html-bg{background:linear-gradient(135deg,rgba(228,77,38,0.12),rgba(228,77,38,0.04));color:#e44d26;}
-.css-bg{background:linear-gradient(135deg,rgba(21,114,182,0.12),rgba(21,114,182,0.04));color:#1572b6;}
-.js-bg{background:linear-gradient(135deg,rgba(247,223,30,0.12),rgba(247,223,30,0.04));color:#f7df1e;}
-.react-bg{background:linear-gradient(135deg,rgba(97,218,251,0.12),rgba(97,218,251,0.04));color:#61dafb;}
-.node-bg{background:linear-gradient(135deg,rgba(57,255,20,0.1),rgba(57,255,20,0.03));color:var(--neon);}
-.python-bg{background:linear-gradient(135deg,rgba(55,118,171,0.12),rgba(255,222,87,0.06));color:#3776ab;}
-
-.course-body{padding:22px 20px;}
-.course-level{
-  display:inline-flex;align-items:center;gap:5px;
-  font-size:11px;font-weight:700;letter-spacing:.8px;
-  text-transform:uppercase;padding:4px 10px;border-radius:6px;
-  margin-bottom:12px;
-}
-.level-beginner{background:rgba(57,255,20,0.1);color:var(--neon);}
-.level-intermediate{background:rgba(21,204,190,0.1);color:var(--teal);}
-.level-advanced{background:rgba(138,38,226,0.1);color:var(--purple-light);}
-
-.course-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:8px;line-height:1.3;}
-.course-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:18px;}
-.course-meta{
-  display:flex;align-items:center;gap:14px;
-  font-size:12px;color:var(--muted);padding-top:14px;
-  border-top:1px solid var(--border);
-}
-.course-meta span{display:flex;align-items:center;gap:5px;}
-.course-meta i{font-size:13px;}
-.course-footer{
-  padding:14px 20px;
-  background:rgba(255,255,255,0.02);
-  border-top:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-}
-.course-footer .free-badge{
-  font-size:13px;font-weight:700;color:var(--neon);
-  background:var(--neon-dim);padding:5px 12px;border-radius:7px;
-}
-.btn-course{
-  display:inline-flex;align-items:center;gap:6px;
-  background:var(--card2);border:1px solid var(--border);
-  padding:7px 16px;border-radius:9px;
-  font-size:12px;font-weight:600;color:var(--text);
-  text-decoration:none;cursor:pointer;
-  transition:all .2s;
-}
-.btn-course:hover{border-color:var(--neon);color:var(--neon);background:var(--neon-dim);}
-
-/* ── PROJECTS ── */
-#projects{background:rgba(0,0,0,.25);}
-.projects-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
-  gap:20px;margin-top:56px;
-}
-.project-card{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:18px;padding:28px;
-  transition:all .3s;position:relative;overflow:hidden;
-}
-.project-card::after{
-  content:"";position:absolute;bottom:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent,var(--neon),transparent);
-  transform:scaleX(0);transition:transform .4s ease;
-}
-.project-card:hover{border-color:rgba(57,255,20,0.2);transform:translateY(-4px);}
-.project-card:hover::after{transform:scaleX(1);}
-.proj-num{
-  font-family:'JetBrains Mono',monospace;font-size:11px;
-  color:var(--neon);background:var(--neon-dim);
-  padding:3px 9px;border-radius:5px;
-  display:inline-block;margin-bottom:14px;
-}
-.proj-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:10px;}
-.proj-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:18px;}
-.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
-.proj-tag{
-  font-size:11px;font-weight:600;
-  padding:4px 10px;border-radius:6px;
-  background:rgba(255,255,255,0.04);border:1px solid var(--border);
-  color:var(--muted);
-}
-.proj-actions{display:flex;align-items:center;gap:10px;}
-.btn-proj-primary{
-  display:inline-flex;align-items:center;gap:6px;
-  background:var(--neon);color:#050508;
-  font-family:'Syne',sans-serif;font-weight:700;font-size:12px;
-  padding:8px 16px;border-radius:8px;text-decoration:none;
-  box-shadow:0 0 16px rgba(57,255,20,0.2);
-  transition:all .2s;cursor:pointer;border:none;
-}
-.btn-proj-primary:hover{box-shadow:0 4px 20px rgba(57,255,20,0.4);transform:translateY(-2px);}
-.btn-proj-ghost{
-  display:inline-flex;align-items:center;gap:6px;
-  background:transparent;border:1px solid var(--border);
-  padding:8px 14px;border-radius:8px;
-  font-size:12px;font-weight:600;color:var(--muted);
-  text-decoration:none;cursor:pointer;transition:all .2s;
-}
-.btn-proj-ghost:hover{border-color:var(--muted);color:var(--text);}
-
-/* ── HOW IT WORKS ── */
-.steps-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-  gap:20px;margin-top:56px;position:relative;
-}
-.step-card{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:16px;padding:28px 24px;text-align:center;
-  position:relative;transition:all .3s;
-}
-.step-card:hover{border-color:var(--border2);transform:translateY(-4px);}
-.step-num{
-  width:52px;height:52px;border-radius:14px;
-  background:var(--neon-dim);border:1px solid var(--border2);
-  display:flex;align-items:center;justify-content:center;
-  font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:700;
-  color:var(--neon);margin:0 auto 18px;
-}
-.step-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;}
-.step-desc{font-size:13px;color:var(--muted);line-height:1.6;}
-.step-connector{
-  position:absolute;top:40px;right:-10px;width:20px;height:2px;
-  background:linear-gradient(to left,transparent,var(--neon));
-  display:none;
-}
-
-/* ── COMMUNITY ── */
-.community-box{
-  background:var(--card);border:1px solid var(--border2);
-  border-radius:24px;padding:64px 40px;text-align:center;
-  position:relative;overflow:hidden;
-  box-shadow:0 0 60px rgba(57,255,20,0.04);
-}
-.community-box::before{
-  content:"";position:absolute;top:-80px;left:50%;transform:translateX(-50%);
-  width:400px;height:300px;
-  background:radial-gradient(circle,rgba(57,255,20,0.06) 0%,transparent 70%);
-  pointer-events:none;
-}
-.community-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-1px;margin-bottom:16px;}
-.community-sub{font-size:1rem;color:var(--muted);max-width:480px;margin:0 auto 40px;line-height:1.7;}
-.social-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:40px;}
-.social-chip{
-  display:inline-flex;align-items:center;gap:8px;
-  background:rgba(255,255,255,0.04);border:1px solid var(--border);
-  padding:9px 18px;border-radius:100px;
-  font-size:13px;font-weight:600;color:var(--muted);
-  text-decoration:none;transition:all .25s;
-}
-.social-chip:hover{border-color:var(--neon);color:var(--neon);background:var(--neon-dim);}
-.social-chip i{font-size:16px;}
-
-/* ── FOOTER ── */
-footer{
-  border-top:1px solid var(--border);
-  padding:60px 28px 32px;
-}
-.footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;}
-.footer-brand p{font-size:13px;color:var(--muted);line-height:1.7;margin:14px 0 22px;max-width:240px;}
-.footer-col h4{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
-.footer-col a{display:block;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:10px;transition:color .2s;}
-.footer-col a:hover{color:var(--neon);}
-.footer-bottom{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
-.footer-bottom p{font-size:12px;color:var(--muted);}
-.footer-bottom a{color:var(--neon);text-decoration:none;}
-
-/* ── BACK TO TOP ── */
-#btt{
-  position:fixed;bottom:28px;left:28px;width:46px;height:46px;
-  border-radius:13px;background:transparent;color:var(--neon);
-  border:1px solid rgba(57,255,20,0.3);cursor:pointer;font-size:16px;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 20px rgba(57,255,20,0.2);
-  opacity:0;transform:translateY(10px);transition:all .3s;z-index:500;
-}
-#btt.visible{opacity:1;transform:translateY(0);}
-#btt:hover{box-shadow:0 0 30px rgba(57,255,20,0.5);transform:translateY(-3px);}
-
-/* ── TERMINAL DECORATION ── */
-.terminal{
-  background:rgba(0,0,0,.5);border:1px solid rgba(57,255,20,0.15);
-  border-radius:14px;padding:20px 24px;margin-top:56px;
-  font-family:'JetBrains Mono',monospace;font-size:13px;
-  color:var(--neon);max-width:560px;margin:56px auto 0;
-  text-align:left;direction:ltr;
-}
-.terminal-bar{display:flex;align-items:center;gap:6px;margin-bottom:16px;}
-.t-dot{width:10px;height:10px;border-radius:50%;}
-.t-dot.r{background:#ff5f57;}.t-dot.y{background:#febc2e;}.t-dot.g{background:var(--neon);}
-.terminal-line{margin:4px 0;opacity:.85;}
-.terminal-line.dim{opacity:.4;}
-.cursor{display:inline-block;width:8px;height:14px;background:var(--neon);vertical-align:middle;animation:blink 1s infinite;}
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp{0%{opacity:0;transform:translateY(24px);}100%{opacity:1;transform:translateY(0);}}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
-.reveal.visible{opacity:1;transform:translateY(0);}
-
-@media(max-width:768px){
-  .nav-links{display:none;}
-  .footer-inner{grid-template-columns:1fr;}
-  .stat-item{min-width:100px;padding:14px 16px;}
-  .stat-num{font-size:1.5rem;}
-}
-
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X Code — اتعلّم البرمجة من الصفر بالمصري، مجاناً</title>
+<meta name="description" content="X Code: كورسات HTML و CSS و JavaScript بالعربي المصري. دروس مشروحة بعمق، تمارين بتجرّبها بإيدك واختبار تلقائي، ومشاريع بتتبني خطوة بخطوة من الصفر.">
+<meta name="theme-color" content="#1d1916">
+<link rel="icon" href="assets/xcode-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="docs/assets/docs.css">
+<link rel="stylesheet" href="assets/xf.css">
+<link rel="stylesheet" href="assets/landing.css">
+<script src="assets/xf-brand.js"></script>
+<script src="assets/offline.js" defer></script>
+<script>
+/* apply the saved theme before first paint (same 3 warm themes + same storage keys as the docs and the course app) */
+try{
+  var __d=document.documentElement,__t=JSON.parse(localStorage.getItem('pxd:theme'));
+  if(__t==='dark'||__t==='glass')__t='dusk';else if(__t==='light')__t='paper';else if(__t==='kindle')__t='sepia';
+  __d.setAttribute('data-theme',(__t==='dusk'||__t==='paper'||__t==='sepia')?__t:'dusk');
+  var __f=JSON.parse(localStorage.getItem('pxd:fs'));if(__f>=12&&__f<=28)__d.style.setProperty('--fs',__f+'px');
+  var __m=document.querySelector('meta[name=theme-color]');
+  if(__m)__m.setAttribute('content',{dusk:'#1d1916',paper:'#f1e9d9',sepia:'#e6d6b4'}[__d.getAttribute('data-theme')]);
+}catch(e){}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">تخطّي للمحتوى</a>
 
-<!-- NAVBAR -->
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="#" class="logo">
-      <div class="logo-mark"><i class="fas fa-dragon"></i></div>
-      <span class="logo-name"style="color: var(--text);">Phine<span>X</span></span>
-    </a>
-    <ul class="nav-links" style="margin-right:auto;margin-left:0;">
-      <li><a href="courses/menu.html">الكورسات</a></li>
-      <li><a href="courses/HTML & CSS/projects.html">المشاريع</a></li>
-      <li><a href="courses/HTML & CSS/menu.html">كيف تبدأ</a></li>
-      <li><a href="https://discord.gg/wk4xtQVRzm">المجتمع</a></li>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="X Code — الرئيسية">
+    <span class="brand-mark" data-mark></span>
+    <span><span class="brand-name"><b>X</b> Code</span><span class="brand-sub">اتعلّم · ابني · احترف</span></span>
+  </a>
+  <nav class="libtabs" aria-label="التنقّل الرئيسي">
+    <a href="learn/index.html"><i class="lg" data-logo="rocket"></i><span>الكورسات</span></a>
+    <a href="learn/index.html#/projects"><i class="lg" data-logo="project"></i><span>المشاريع</span></a>
+    <a href="docs/index.html"><i class="lg" data-logo="docs"></i><span>المرجع</span></a>
+  </nav>
+  <div class="tools">
+    <button class="ico" data-off="icon" aria-label="حمّل الموقع للأوفلاين"></button>
+    <button class="ico" id="btn-theme" type="button" aria-label="غيّر الثيم" title="غيّر الثيم"></button>
+    <a class="btn nav-cta" href="learn/index.html">ابدأ دلوقتي</a>
+  </div>
+</header>
+
+<main class="land" id="main">
+
+  <!-- ───── hero ───── -->
+  <section class="lhero" style="margin-top:0">
+    <div>
+      <span class="kicker"><i></i>مجاني · بالمصري · من الصفر</span>
+      <h1>اتعلّم البرمجة <em>من الصفر</em> وابني مشاريع حقيقية</h1>
+      <p class="lead">دروس مشروحة بعمق بالعامية المصرية، وتمارين بتكتب فيها الكود بإيدك والمنصّة بتختبره لحظياً، ومشاريع بتتبني خطوة بخطوة من ملف فاضي لحد آخر سطر.</p>
+      <div class="lcta">
+        <a class="btn" href="learn/index.html">ابدأ التعلّم</a>
+        <a class="btn ghost" href="docs/index.html">تصفّح المرجع</a>
+      </div>
+      <div class="lstack" aria-label="اللغات والأدوات">
+        <span class="t">هتتعلّم:</span>
+        <i data-logo="html" title="HTML"></i><i data-logo="css" title="CSS"></i><i data-logo="js" title="JavaScript"></i>
+      </div>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="mock-bar"><i></i><i></i><i></i><span>style.css</span></div>
+      <div class="mock-grid">
+<pre><span class="mock-ln">1</span><span class="c1">.card</span> {
+<span class="mock-ln">2</span>  <span class="c2">padding</span>: <span class="c3">24px</span>;
+<span class="mock-ln">3</span>  <span class="c2">border-radius</span>: <span class="c3">20px</span>;
+<span class="mock-ln">4</span>  <span class="c2">background</span>: <span class="c3">var(--panel)</span>;
+<span class="mock-ln">5</span>  <span class="c2">box-shadow</span>: <span class="c3">0 12px 30px #0003</span>;
+<span class="mock-ln">6</span>}
+<span class="mock-ln">7</span><span class="c4">/* ✔ الاختبار بيعدّي */</span></pre>
+        <div class="mock-prev"><div class="mcard"><span class="dr" data-mark></span><b>كارتي الأول</b><small>اتبنى بإيدي</small><u>ابدأ</u></div></div>
+      </div>
+      <ul class="mock-tests">
+        <li>الـ padding بقى 24px</li>
+        <li>الحواف مدوّرة</li>
+        <li>الخلفية متغيّرة بالثيم</li>
+        <li>فيه ظل ناعم تحت الكارت</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="lstats rv" id="stats">
+    <div class="stat"><b data-s="tracks">7</b><span>مسار تعليمي</span></div>
+    <div class="stat"><b data-s="lessons">100+</b><span>درس مشروح بعمق</span></div>
+    <div class="stat"><b data-s="projects">30+</b><span>مشروع خطوة بخطوة</span></div>
+    <div class="stat"><b data-s="steps">300+</b><span>خطوة بتتختبر تلقائياً</span></div>
+  </div>
+
+  <!-- ───── tracks ───── -->
+  <section class="rv" id="courses">
+    <h2 class="sh">المسارات</h2>
+    <p class="sd">كل مسار بيبدأ من الصفر ومقسّم لوحدات، وفي آخر كل وحدة اختبار ومشروع. ابدأ بالأساسيات وكمّل بالترتيب.</p>
+    <div class="tgrid">
+      <a class="tcard" style="--tc:#e5532d" href="learn/index.html#/html"><div class="tc-h"><i data-logo="html"></i><div><h3>HTML</h3><small>هيكل أي صفحة ويب</small></div></div><p>العناوين والروابط والصور والجداول والفورمز والـ Semantic، وتبني صفحتك الشخصية وصفحة وصفة ومطعم.</p><div class="tc-n" data-track="html"></div></a>
+      <a class="tcard" style="--tc:#3b82f6" href="learn/index.html#/css"><div class="tc-h"><i data-logo="css"></i><div><h3>CSS</h3><small>الشكل والتخطيط والحركة</small></div></div><p>الألوان والخطوط وFlexbox وGrid والتصميم المتجاوب والـ animations، وتبني Landing Page وصفحات تسجيل دخول.</p><div class="tc-n" data-track="css"></div></a>
+      <a class="tcard" style="--tc:#f5c518" href="learn/index.html#/javascript"><div class="tc-h"><i data-logo="js"></i><div><h3>JavaScript</h3><small>برمجة الويب</small></div></div><p>من المتغيرات لحد الـ DOM والـ async والـ Classes. وتبني كروت نكت وTo-do وكويز وتسجيل دخول ومتتبّع مصاريف.</p><div class="tc-n" data-track="javascript"></div></a>
+    </div>
+    <p class="sd" style="margin-top:16px">كورسات Python وPHP وReact وTailwind CSS القديمة متاحة في <a href="courses/menu.html" style="color:var(--ac);font-weight:700">أرشيف الكورسات</a> بتصميمها الأصلي (مش جزء من نظام التعلّم الجديد، ومش بتتحمّل للأوفلاين).</p>
+  </section>
+
+  <!-- ───── how it works ───── -->
+  <section class="rv" id="howto">
+    <h2 class="sh">إزاي بتتعلّم هنا؟</h2>
+    <p class="sd">مفيش فيديوهات طويلة ومفيش حفظ. بتتعلّم بالطريقة اللي بيتعلّم بيها المبرمجين فعلاً: تقرا، تجرّب، تغلط، وتصلّح.</p>
+    <ol class="flow">
+      <li><div class="fi">📖</div><b>اقرا الدرس</b><span>شرح بالمصري بيحكي ليه الحاجة دي موجودة، مع تشبيهات وأمثلة تشتغل قدامك.</span></li>
+      <li><div class="fi">⚡</div><b>جرّب بإيدك</b><span>عدّل على الكود في محرر حقيقي وشوف النتيجة لحظياً من غير ما تثبّت أي حاجة.</span></li>
+      <li><div class="fi">🧩</div><b>ابني المشروع</b><span>خطوات صغيرة من ملف فاضي. كل خطوة ليها اختبارات تقولك صح ولا لأ وتديك تلميح.</span></li>
+      <li><div class="fi">🏆</div><b>اختبر نفسك</b><span>اختبار في آخر كل درس ووحدة، وتقدّمك بيتحفظ في متصفحك تلقائياً.</span></li>
+    </ol>
+  </section>
+
+  <!-- ───── projects ───── -->
+  <section class="rv" id="projects">
+    <h2 class="sh">مشاريع هتبنيها بإيدك</h2>
+    <p class="sd">كل مشروع بيتبني من الصفر لآخر خطوة، وفي الآخر بتلاقي نتيجة تقدر تحطها في الـ Portfolio.</p>
+    <div class="pgrid">
+      <a class="pcard" href="learn/index.html#/projects"><div class="pc-top"><span class="pic">🚀</span><div><b>Landing Page كاملة</b><small>CSS · متجاوبة</small></div></div><p>Navbar وhero ومميزات وآراء وأسعار وfooter، بتتبني على ١٨ خطوة وبتشتغل على كل الشاشات.</p></a>
+      <a class="pcard" href="learn/index.html#/projects"><div class="pc-top"><span class="pic">🔐</span><div><b>صفحة تسجيل دخول</b><small>HTML · CSS</small></div></div><p>فورم متصمّم بكارت وحقول مدوّرة وتأثيرات focus وزرار بتدرّج.</p></a>
+      <a class="pcard" href="learn/index.html#/projects"><div class="pc-top"><span class="pic">👤</span><div><b>تسجيل حساب + دخول</b><small>JavaScript · localStorage</small></div></div><p>Register وLogin بيحفظوا المستخدمين في المتصفح، مع رسائل أخطاء وlogout.</p></a>
+      <a class="pcard" href="learn/index.html#/projects"><div class="pc-top"><span class="pic">😂</span><div><b>كروت نكت</b><small>JavaScript · DOM</small></div></div><p>نكتة جديدة بضغطة، نسخ، وإضافة للمفضلة، وتصفية بالفئة.</p></a>
+      <a class="pcard" href="learn/index.html#/projects"><div class="pc-top"><span class="pic">✅</span><div><b>قائمة مهام</b><small>JavaScript · DOM</small></div></div><p>إضافة وحذف وإنجاز وتصفية المهام، مع عدّاد وحفظ تلقائي.</p></a>
+      <a class="pcard" href="learn/index.html#/projects"><div class="pc-top"><span class="pic">💸</span><div><b>متتبّع المصاريف</b><small>JavaScript · Classes · Intl</small></div></div><p>إضافة وحذف وتصفية، إجماليات حسب الفئة، ميزانية بتنبّهك، وحفظ في المتصفح.</p></a>
+      <a class="pcard" href="learn/index.html#/projects"><div class="pc-top"><span class="pic">💳</span><div><b>كروت الأسعار</b><small>CSS Grid · متجاوبة</small></div></div><p>٣ باقات على Grid متجاوب، وباقة مميّزة بشارة «الأكثر طلباً»، وزرار دايماً في آخر الكارت.</p></a>
+    </div>
+    <p style="margin-top:16px"><a class="btn ghost" href="learn/index.html#/projects">شوف كل المشاريع ←</a></p>
+  </section>
+
+  <!-- ───── docs + themes ───── -->
+  <section class="rv">
+    <div class="split">
+      <div class="box docs">
+        <h3>📚 المرجع (Docs)</h3>
+        <p>مرجع كامل لعناصر HTML وخصائص CSS بالمصري: شرح للمبتدئين، أمثلة حيّة، أخطاء شائعة واختبار سريع لكل صفحة، وبحث فوري.</p>
+        <ul class="tick" style="margin:0 0 14px"><li>شجرة تنقّل على الجنب وبحث بالاختصار <kbd>/</kbd></li><li>كل ذكر لعنصر تاني بيبقى رابط لصفحته</li><li>متظبّط للموبايل بشريط تنقّل سفلي</li></ul>
+        <a class="btn" href="docs/index.html">افتح المرجع</a>
+      </div>
+      <div class="box">
+        <h3>🎨 ٣ ثيمات مريحة للعين</h3>
+        <p>ألوان دافئة من غير زرقة قاسية: داكن دافئ بالليل، وورقي فاتح بالنهار، وسيبيا للقراءة الطويلة. اختار واحد وهيتحفظ في كل الموقع.</p>
+        <div class="themes3" role="group" aria-label="الثيمات">
+          <button class="th" type="button" data-t="dusk" aria-pressed="false"><i></i>داكن دافئ</button>
+          <button class="th" type="button" data-t="paper" aria-pressed="false"><i></i>ورقي فاتح</button>
+          <button class="th" type="button" data-t="sepia" aria-pressed="false"><i></i>سيبيا</button>
+        </div>
+      </div>
+      <div class="box off">
+        <div class="off-copy">
+          <h3>📴 اشتغل من غير إنترنت</h3>
+          <p>دوس الزرار مرة واحدة، والموقع كله (الكورسات والمشاريع والمرجع) يتحمّل على متصفحك ويفتح حتى لو النت قاطع. مش تطبيق ومفيش حاجة بتتثبّت على الشاشة الرئيسية — بيتحمّل بس لما انت تدوس، وتقدر تمسحه وقت ما تحب.</p>
+        </div>
+        <button class="btn" data-off="label" type="button">حمّل أوفلاين</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── why ───── -->
+  <section class="rv">
+    <h2 class="sh">ليه X Code؟</h2>
+    <ul class="tick two">
+      <li><b>مجاني بالكامل</b> ومن غير تسجيل أو إعلانات.</li>
+      <li><b>بالمصري</b> من أول كلمة لآخر كلمة، والمصطلحات التقنية بتفضل إنجليزي زي ما هي في الشغل.</li>
+      <li><b>تمارين حقيقية</b> بمحرر كود ومعاينة حيّة واختبارات تلقائية بتقولك إيه الغلط بالظبط.</li>
+      <li><b>مشاريع من الصفر</b> بتتبني خطوة خطوة مش مجرد كود جاهز تنسخه.</li>
+      <li><b>شغّال على الموبايل</b> والشاشات الصغيرة بتصميم متظبّط، حتى المحرر.</li>
+      <li><b>تقدّمك محفوظ</b> في متصفحك وتكمّل من آخر نقطة وقفت عندها.</li>
     </ul>
-    <a href="courses/menu.html" class="nav-cta">ابدأ التعلم مجاناً ←</a>
-  </div>
-</nav>
+  </section>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-orb"></div>
-  <div class="hero-orb2"></div>
-  <div class="hero-inner">
-    <div class="badge"><span class="dot"></span> مجاني 100% · بدون اشتراك</div>
-    <h1 class="hero-h1">
-      تعلم البرمجة<br><span class="accent">مجاناً</span>
-    </h1>
-    <p class="hero-sub">كورسات تفاعلية + مشاريع حقيقية. كل ما تحتاجه لتبدأ رحلتك في عالم البرمجة.</p>
-
-    <div class="hero-btns">
-      <!-- Animated Join Button -->
-      <button class="button" onclick="window.location.href='courses/menu.html'">
-        <div class="bg"></div>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 342 208" height="208" width="342" class="splash">
-          <path stroke-linecap="round" stroke-width="3" d="M54.1054 99.7837C54.1054 99.7837 40.0984 90.7874 26.6893 97.6362C13.2802 104.485 1.5 97.6362 1.5 97.6362"></path>
-          <path stroke-linecap="round" stroke-width="3" d="M285.273 99.7841C285.273 99.7841 299.28 90.7879 312.689 97.6367C326.098 104.486 340.105 95.4893 340.105 95.4893"></path>
-          <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3" d="M281.133 64.9917C281.133 64.9917 287.96 49.8089 302.934 48.2295C317.908 46.6501 319.712 36.5272 319.712 36.5272"></path>
-          <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3" d="M281.133 138.984C281.133 138.984 287.96 154.167 302.934 155.746C317.908 157.326 319.712 167.449 319.712 167.449"></path>
-          <path stroke-linecap="round" stroke-width="3" d="M230.578 57.4476C230.578 57.4476 225.785 41.5051 236.061 30.4998C246.337 19.4945 244.686 12.9998 244.686 12.9998"></path>
-          <path stroke-linecap="round" stroke-width="3" d="M230.578 150.528C230.578 150.528 225.785 166.471 236.061 177.476C246.337 188.481 244.686 194.976 244.686 194.976"></path>
-          <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3" d="M170.392 57.0278C170.392 57.0278 173.89 42.1322 169.571 29.54C165.252 16.9478 168.751 2.05227 168.751 2.05227"></path>
-          <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3" d="M170.392 150.948C170.392 150.948 173.89 165.844 169.571 178.436C165.252 191.028 168.751 205.924 168.751 205.924"></path>
-          <path stroke-linecap="round" stroke-width="3" d="M112.609 57.4476C112.609 57.4476 117.401 41.5051 107.125 30.4998C96.8492 19.4945 98.5 12.9998 98.5 12.9998"></path>
-          <path stroke-linecap="round" stroke-width="3" d="M112.609 150.528C112.609 150.528 117.401 166.471 107.125 177.476C96.8492 188.481 98.5 194.976 98.5 194.976"></path>
-          <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3" d="M62.2941 64.9917C62.2941 64.9917 55.4671 49.8089 40.4932 48.2295C25.5194 46.6501 23.7159 36.5272 23.7159 36.5272"></path>
-          <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3" d="M62.2941 145.984C62.2941 145.984 55.4671 161.167 40.4932 162.746C25.5194 164.326 23.7159 174.449 23.7159 174.449"></path>
-        </svg>
-        <div class="wrap">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 221 42" height="42" width="221" class="path">
-            <path stroke-linecap="round" stroke-width="3" d="M182.674 2H203C211.837 2 219 9.16344 219 18V24C219 32.8366 211.837 40 203 40H18C9.16345 40 2 32.8366 2 24V18C2 9.16344 9.16344 2 18 2H47.8855"></path>
-          </svg>
-          <div class="outline"></div>
-          <div class="content">
-          <span class="char state-1">
-            <!-- انضم اليوم -->
-            <span data-label="ا" style="--i:1">&zwj;ا</span>
-            <span data-label="ن" style="--i:2">ن&zwj;</span>
-            <span data-label="ض&zwj;" style="--i:3">&zwj;ض&zwj;</span>
-            <span data-label="&zwj;م" style="--i:4">&zwj;م&zwj;</span>
-            <span style="--i:5">&nbsp;</span>
-            <span data-label="ا" style="--i:6">ا&zwj;</span>
-            <span data-label="ل&zwj;" style="--i:7">ل&zwj;</span>
-            <span data-label="&zwj;ي&zwj;" style="--i:8">&zwj;ي&zwj;</span>
-            <span data-label="&zwj;و" style="--i:9">&zwj;و</span>
-            <span data-label="م" style="--i:10">&zwj;م</span>
-          </span>
-
-          <div class="icon-btn"><div></div></div>
-
-          <span class="char state-2">
-            <!-- انضم الآن -->
-            <span data-label="ا" style="--i:1">ا</span>
-            <span data-label="ن" style="--i:2">ن</span>
-            <span data-label="ض&zwj;" style="--i:3">ض&zwj;</span>
-            <span data-label="&zwj;م" style="--i:4">&zwj;م</span>
-            <span style="--i:5">&nbsp;</span>
-            <span data-label="ا" style="--i:6">ا</span>
-            <span data-label="ل" style="--i:7">ل</span>
-            <span data-label="أ" style="--i:8">أ</span>
-            <span data-label="ن" style="--i:9">ن</span>
-          </span>
-        </div>
-        </div>
-      </button>
-
-      <!-- Play Button -->
-      <button class="button-with-icon"  onclick="window.location.href='courses/menu.html'">
-        <svg class="bwi-icon" id="Play" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-          <path fill="#ffffff" d="M12 39c-.549 0-1.095-.15-1.578-.447A3.008 3.008 0 0 1 9 36V12c0-1.041.54-2.007 1.422-2.553a3.014 3.014 0 0 1 2.919-.132l24 12a3.003 3.003 0 0 1 0 5.37l-24 12c-.42.21-.885.315-1.341.315z"></path>
-        </svg>
-        <span class="bwi-text">ابدأ</span>
-      </button>
+  <section class="rv">
+    <div class="fcta">
+      <h2>جاهز تكتب أول سطر كود؟</h2>
+      <p>افتح أول درس دلوقتي. هياخد منك ١٤ دقيقة وتطلع منه بصفحة ويب بإيدك.</p>
+      <div class="lcta"><a class="btn" href="learn/index.html#/html">ابدأ من HTML</a><a class="btn ghost" href="learn/index.html">شوف كل المسارات</a></div>
     </div>
+  </section>
 
-    <!-- Stats Bar -->
-    <div class="stats-bar reveal">
-      <div class="stat-item">
-        <div class="stat-num">4</div>
-        <div class="stat-label">مسار برمجي</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">4+</div>
-        <div class="stat-label">مشروع عملي</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">100%</div>
-        <div class="stat-label">مجاني</div>
-      </div>
-    </div>
-
-    <!-- Terminal Easter Egg -->
-    <div id="demo" class="terminal reveal" style="margin-top:40px;">
-      <div class="terminal-bar">
-        <div class="t-dot r"></div>
-        <div class="t-dot y"></div>
-        <div class="t-dot g"></div>
-        <span style="font-size:11px;color:var(--muted);margin-right:auto;direction:ltr;">phinex ~ terminal</span>
-      </div>
-      <div class="terminal-line">$ phinex learn --start</div>
-      <div class="terminal-line dim">→ Loading curriculum...</div>
-      <div class="terminal-line" style="color:#f0f0ff;">→ <span style="color:var(--teal);">✓</span> HTML &amp; CSS  → ready</div>
-      <div class="terminal-line" style="color:#f0f0ff;">→ <span style="color:var(--teal);">✓</span> JavaScript  → ready</div>
-      <div class="terminal-line" style="color:#f0f0ff;">→ <span style="color:var(--teal);">✓</span> Tailwind CSS  → ready</div>
-      <div class="terminal-line" style="color:#f0f0ff;">→ <span style="color:var(--teal);">✓</span> PHP  → ready</div>
-      <div class="terminal-line dim">→ Your journey starts now.</div>
-      <div class="terminal-line">$ <span class="cursor"></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- COURSES -->
-<section class="sec" id="courses">
-  <div class="sec-inner">
-    <div class="reveal">
-      <span class="sec-tag">الكورسات</span>
-      <h2 class="sec-title">مسارات تعليمية متكاملة</h2>
-      <p class="sec-sub">تعلم من الصفر حتى الاحتراف عبر مسارات مصممة بعناية من قِبل مطورين محترفين.</p>
-    </div>
-    <div class="courses-grid">
-
-      <div class="course-card reveal" onclick="window.location.href='courses/HTML & CSS/menu.html'">
-        <div class="course-thumb html-bg">
-          <div class="thumb-bg html-bg"></div>
-          <span class="lang-icon">⟨/⟩</span>
-        </div>
-        <div class="course-body">
-          <span class="course-level level-beginner">مبتدئ</span>
-          <h3 class="course-title">HTML & CSS الأساسيات</h3>
-          <p class="course-desc">ابنِ صفحات ويب احترافية من الصفر. تعلم هيكل HTML وتنسيق CSS وتصميم متجاوب.</p>
-          <div class="course-meta">
-            <span><i class="far fa-clock"></i> 12 ساعة</span>
-            <span><i class="far fa-file-code"></i> 24 درس</span>
-            <span><i class="fas fa-layer-group"></i> 5 مشاريع</span>
-          </div>
-        </div>
-        <div class="course-footer">
-          <span class="free-badge">مجاني ✓</span>
-          <a class="btn-course" href='courses/HTML & CSS/getting-started.html'>ابدأ الآن <i class="fas fa-arrow-left"></i></a>
-        </div>
-      </div>
-
-      <div class="course-card reveal" onclick="window.location.href='courses/Js/menu.html'">
-        <div class="course-thumb js-bg">
-          <div class="thumb-bg js-bg"></div>
-          <span class="lang-icon" style="font-family:'JetBrains Mono',monospace;font-size:42px;color:#f7df1e;">JS</span>
-        </div>
-        <div class="course-body">
-          <span class="course-level level-beginner">مبتدئ</span>
-          <h3 class="course-title">JavaScript من الصفر</h3>
-          <p class="course-desc">أضف تفاعلية حقيقية لموقعك. تعلم المتغيرات، الدوال، DOM، والـ Async/Await.</p>
-          <div class="course-meta">
-            <span><i class="far fa-clock"></i> 18 ساعة</span>
-            <span><i class="far fa-file-code"></i> 36 درس</span>
-            <span><i class="fas fa-layer-group"></i> 8 مشاريع</span>
-          </div>
-        </div>
-        <div class="course-footer">
-          <span class="free-badge">مجاني ✓</span>
-          <a class="btn-course" href='courses/Js/menu.html'>ابدأ الآن <i class="fas fa-arrow-left"></i></a>
-        </div>
-      </div>
-      
-      <div class="course-card reveal" onclick="window.location.href='courses/Tailwind CSS/menu.html'">
-        <div class="course-thumb tailwind-bg">
-          <div class="thumb-bg tailwind-bg"></div>
-          <span class="lang-icon" style="font-family:'JetBrains Mono',monospace;font-size:42px;color:#008cff;">Tailwind</span>
-        </div>
-        <div class="course-body">
-          <span class="course-level level-beginner">مبتدئ</span>
-          <h3 class="course-title">Tailwind CSS من الصفر</h3>
-          <p class="course-desc">أضف الجمال والتصاميم الحديثة لمشاريعك بسهولة باستخدام Tailwind CSS.</p>
-          <div class="course-meta">
-            <span><i class="far fa-clock"></i> 8 ساعة</span>
-            <span><i class="far fa-file-code"></i> 15 درس</span>
-            <span><i class="fas fa-layer-group"></i> 3 مشاريع</span>
-          </div>
-        </div>
-        <div class="course-footer">
-          <span class="free-badge">مجاني ✓</span>
-          <a class="btn-course" href='courses/Tailwind/menu.html'>ابدأ الآن <i class="fas fa-arrow-left"></i></a>
-        </div>
-      </div>
-
-<div class="course-card reveal" onclick="window.location.href='courses/php-course/index.html'">
-        <div class="course-thumb php-bg">
-          <div class="thumb-bg php-bg"></div>
-          <span class="lang-icon" style="font-family:'JetBrains Mono',monospace;font-size:42px;color:#008cff;">PHP</span>
-        </div>
-        <div class="course-body">
-          <span class="course-level level-beginner">مبتدئ</span>
-          <h3 class="course-title">PHP من الصفر</h3>
-          <p class="course-desc">تعلم لغة البرمجة PHP من الأساسيات حتى الأنماط المتقدمة.</p>
-          <div class="course-meta">
-            <span><i class="far fa-clock"></i> 12 ساعة</span>
-            <span><i class="far fa-file-code"></i> 13 درس</span>
-            <span><i class="fas fa-layer-group"></i> 2 مشاريع</span>
-          </div>
-        </div>
-        <div class="course-footer">
-          <span class="free-badge">مجاني ✓</span>
-          <a class="btn-course" href='courses/php-course/index.html'>ابدأ الآن <i class="fas fa-arrow-left"></i></a>
-        </div>
-      </div>
-
-      <!-- Coming Soon Card -->
-      <div class="course-card reveal" style="opacity:.6;cursor:default;">
-        <div class="course-thumb" style="background:linear-gradient(135deg,rgba(142,38,226,0.1),rgba(142,38,226,0.04));height:190px;display:flex;align-items:center;justify-content:center;">
-          <span style="font-size:48px;filter:grayscale(.5);">🔒</span>
-        </div>
-        <div class="course-body">
-          <span class="course-level" style="background:rgba(255,255,255,0.05);color:var(--muted);">قريباً</span>
-          <h3 class="course-title">TypeScript</h3>
-          <p class="course-desc">كورس شامل في TypeScript من الأساسيات حتى الأنماط المتقدمة وأفضل الممارسات.</p>
-          <div class="course-meta">
-            <span><i class="far fa-clock"></i> قريباً</span>
-          </div>
-        </div>
-        <div class="course-footer" style="background:rgba(255,255,255,0.01);">
-          <span style="font-size:13px;color:var(--muted);">قيد الإعداد…</span>
-          <button class="btn-course" style="opacity:.5;cursor:default;">انتظرنا</button>
-        </div>
-      </div>
-
-      <!-- Coming Soon Card -->
-      <div class="course-card reveal" style="opacity:.6;cursor:default;">
-        <div class="course-thumb" style="background:linear-gradient(135deg,rgba(142,38,226,0.1),rgba(142,38,226,0.04));height:190px;display:flex;align-items:center;justify-content:center;">
-          <span style="font-size:48px;filter:grayscale(.5);">🔒</span>
-        </div>
-        <div class="course-body">
-          <span class="course-level" style="background:rgba(255,255,255,0.05);color:var(--muted);">قريباً</span>
-          <h3 class="course-title">React</h3>
-          <p class="course-desc">كورس شامل في React من الأساسيات حتى الأنماط المتقدمة وأفضل الممارسات.</p>
-          <div class="course-meta">
-            <span><i class="far fa-clock"></i> قريباً</span>
-          </div>
-        </div>
-        <div class="course-footer" style="background:rgba(255,255,255,0.01);">
-          <span style="font-size:13px;color:var(--muted);">قيد الإعداد…</span>
-          <button class="btn-course" style="opacity:.5;cursor:default;">انتظرنا</button>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="sec" id="projects">
-  <div class="sec-inner">
-    <div class="reveal">
-      <span class="sec-tag">المشاريع العملية</span>
-      <h2 class="sec-title">ابنِ — لا تكتفِ بالمشاهدة</h2>
-      <p class="sec-sub">كل مسار يحتوي على مشاريع حقيقية تضيفها لـ portfolio موثوق يعجب أصحاب العمل.</p>
-    </div>
-    <div class="projects-grid">
-
-      <div class="project-card reveal">
-        <div class="proj-num">01 · HTML & CSS</div>
-        <h3 class="proj-title">موقع أسعار العاب</h3>
-        <p class="proj-desc"> كامل بتصميم متجاوب يعمل على جميع الأجهزة مع تأثيرات CSS متقدم</p>
-        <div class="proj-tags">
-          <span class="proj-tag">HTML5</span><span class="proj-tag">CSS Grid</span><span class="proj-tag">Flexbox</span><span class="proj-tag">Animations</span>
-        </div>
-        <div class="proj-actions">
-          <button class="btn-proj-primary"><i class="fas fa-code"></i> ابدأ المشروع</button>
-          <button class="btn-proj-ghost"><i class="fab fa-github"></i> GitHub</button>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="proj-num">01 · Tailwind CSS, JavaScript and HTML</div>
-        <h3 class="proj-title">موقع سيرة ذاتية</h3>
-        <p class="proj-desc"> باستخدام Tailwind CSS و JavaScript و HTML في مشروع عملي صعب</p>
-        <div class="proj-tags">
-          <span class="proj-tag">HTML5</span><span class="proj-tag">Tailwind CSS</span><span class="proj-tag">JavaScript</span><span class="proj-tag">Animations</span>
-        </div>
-        <div class="proj-actions">
-          <button class="btn-proj-primary"><i class="fas fa-code"></i> ابدأ المشروع</button>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="sec" id="howto" style="background:rgba(0,0,0,.2);">
-  <div class="sec-inner">
-    <div class="reveal" style="text-align:center;margin-bottom:0;">
-      <span class="sec-tag">كيف تبدأ؟</span>
-      <h2 class="sec-title">أربع خطوات للاحتراف</h2>
-      <p class="sec-sub" style="margin:0 auto;">رحلتك في البرمجة تبدأ هنا. اتبع هذه الخطوات وستجد نفسك مطوراً في أقل من 6 أشهر.</p>
-    </div>
-    <div class="steps-grid">
-      <div class="step-card reveal">
-        <div class="step-num">01</div>
-        <h3 class="step-title">اختر مسارك</h3>
-        <p class="step-desc">حدد هدفك: تطوير واجهات، تطبيقات، ذكاء اصطناعي، أو Full Stack.</p>
-      </div>
-      <div class="step-card reveal">
-        <div class="step-num">02</div>
-        <h3 class="step-title">شاهد وطبّق</h3>
-        <p class="step-desc">كل درس يحتوي شرحاً بالعربي مع تمارين تفاعلية وكود جاهز للتجربة.</p>
-      </div>
-      <div class="step-card reveal">
-        <div class="step-num">03</div>
-        <h3 class="step-title">ابنِ مشاريع</h3>
-        <p class="step-desc">طبّق ما تعلمته في مشاريع حقيقية تضيفها لـ portfolio موثوق.</p>
-      </div>
-      <div class="step-card reveal">
-        <div class="step-num">04</div>
-        <h3 class="step-title">انضم للمجتمع</h3>
-        <p class="step-desc">تواصل مع آلاف المطورين، احصل على feedback، وشارك تقدمك.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMMUNITY -->
-<section class="sec" id="community">
-  <div class="sec-inner">
-    <div class="community-box reveal">
-      <span class="sec-tag" style="margin-bottom:20px;display:inline-block;">المجتمع</span>
-      <h2 class="community-title">أنت لست وحدك في<br>هذه الرحلة 🚀</h2>
-      <p class="community-sub">انضم لمجتمع PhineX على منصاتك المفضلة. اسأل، شارك، وتعلّم مع آلاف المطورين.</p>
-      <div class="social-grid">
-        <a href="https://discord.gg/wk4xtQVRzm" class="social-chip" target="_blank"><i class="fab fa-discord"></i> Discord</a>
-        <a href="https://chat.whatsapp.com/IuC3Gu6x5p61MORTnAuHJA" class="social-chip" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-        <a href="https://www.github.com/PhineX-org" class="social-chip" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://www.youtube.com/channel/UCslNCf9VtxpFH_gtA1VHFyQ" class="social-chip" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
-        <a href="https://www.linkedin.com/groups/18865045/" class="social-chip" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-        <a href="https://www.instagram.com/phinex_group/" class="social-chip" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
-        <a href="https://www.facebook.com/profile.php?id=61584765330775" class="social-chip" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
-      </div>
-      <a href="https://discord.gg/wk4xtQVRzm" class="nav-cta" style="font-size:15px;padding:14px 32px;" target="_blank">
-        <i class="fab fa-discord"></i> انضم لـ Discord الآن
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a href="#" class="logo" style="text-decoration:none;">
-        <div class="logo-mark"><i class="fas fa-dragon"></i></div>
-        <span class="logo-name"style="color: var(--text);">Phine<span>X</span></span>
-      </a>
-      <p>مجتمع مطورين يبني مستقبلاً رقمياً. تعلم مجاناً، طبق بحرية، ابنِ مستقبلك.</p>
-    </div>
-    <div class="footer-col">
-      <h4>المنصة</h4>
-      <a href="#courses">الكورسات</a>
-      <a href="#projects">المشاريع</a>
-      <a href="#howto">كيف تبدأ</a>
-    </div>
-    <div class="footer-col">
-      <h4>المجتمع</h4>
-      <a href="https://discord.gg/wk4xtQVRzm" target="_blank">Discord</a>
-      <a href="https://chat.whatsapp.com/IuC3Gu6x5p61MORTnAuHJA" target="_blank">WhatsApp</a>
-      <a href="https://www.github.com/PhineX-org" target="_blank">GitHub</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>&copy; 2026 PhineX. جميع الحقوق محفوظة.</p>
-    <p>صُنع بـ ❤️ من قِبل <a href="https://www.facebook.com/A.Mo.Elgohary/" target="_blank">Ahmed Al Gohary</a></p>
-  </div>
-</footer>
-
-<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+  <footer class="lfoot">
+    <span>© X Code — اتعلّم · ابني · احترف</span>
+    <nav aria-label="روابط"><a href="learn/index.html">الكورسات</a><a href="learn/index.html#/projects">المشاريع</a><a href="docs/index.html">المرجع</a></nav>
+  </footer>
+</main>
 
 <script>
-window.addEventListener('scroll',()=>{
-  document.getElementById('navbar').classList.toggle('scrolled',scrollY>50);
-  document.getElementById('btt').classList.toggle('visible',scrollY>300);
-});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+(function(){
+  'use strict';
+  var root=document.documentElement;
+  /* brand + logos */
+  document.querySelectorAll('[data-logo]').forEach(function(e){e.outerHTML=XFB.logo(e.getAttribute('data-logo'),e.className)});
+  document.querySelectorAll('[data-mark]').forEach(function(e){e.innerHTML=XFB.mark()});
+  /* themes */
+  var NAMES={dusk:'داكن دافئ',paper:'ورقي فاتح',sepia:'سيبيا'},ORDER=['dusk','paper','sepia'];
+  var ICON={dusk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>',
+    paper:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    sepia:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M7 3v2M11 3v2"/></svg>'};
+  var btn=document.getElementById('btn-theme');
+  function setTheme(t){
+    root.setAttribute('data-theme',t);
+    try{localStorage.setItem('pxd:theme',JSON.stringify(t))}catch(e){}
+    var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',{dusk:'#1d1916',paper:'#f1e9d9',sepia:'#e6d6b4'}[t]);
+    btn.innerHTML=ICON[t];btn.title='الثيم: '+NAMES[t]+' — اضغط للتغيير';btn.setAttribute('aria-label',btn.title);
+    document.querySelectorAll('.th').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===t?'true':'false')});
+  }
+  btn.addEventListener('click',function(){setTheme(ORDER[(ORDER.indexOf(root.getAttribute('data-theme'))+1)%3])});
+  document.querySelectorAll('.th').forEach(function(b){b.addEventListener('click',function(){setTheme(b.getAttribute('data-t'))})});
+  setTheme(root.getAttribute('data-theme'));
+  /* reveal on scroll */
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});rv.forEach(function(e){io.observe(e)})}
+  else rv.forEach(function(e){e.classList.add('on')});
+  /* real numbers from the course data (if present) */
+  window.XF={setIndex:function(ix){
+    var L=0,P=0,S=0,T=ix.tracks.filter(function(t){return t.units.some(function(u){return u.items.length})});
+    ix.tracks.forEach(function(t){var l=0,p=0,s=0;t.units.forEach(function(u){u.items.forEach(function(i){if(i.type==='lesson')l++;if(i.type==='project'){p++;s+=i.steps||0}})});L+=l;P+=p;S+=s;
+      var box=document.querySelector('[data-track="'+t.id+'"]');if(box&&(l||p))box.innerHTML='<span><b>'+l+'</b> درس</span><span><b>'+p+'</b> مشروع</span>'});
+    function set(k,v){var e=document.querySelector('[data-s="'+k+'"]');if(e)e.textContent=v}
+    if(L)set('lessons',L);if(P)set('projects',P);if(S)set('steps',S);set('tracks',T.length||ix.tracks.length);
+  }};
+  var s=document.createElement('script');s.src='learn/data/index.js';s.onerror=function(){};document.head.appendChild(s);
+})();
 </script>
 </body>
 </html>
